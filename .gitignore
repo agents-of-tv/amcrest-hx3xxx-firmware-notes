@@ -1,0 +1,7 @@
+# vendor firmware and extracted partition images (copyrighted, do not publish)
+*.bin
+*.img
+ex/
+uefi/
+*.squashfs
+dec_*
