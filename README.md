@@ -47,12 +47,14 @@ offset 0x80 with load address `0x12000000`.
 | `0x1202f26c`, `0x1202fe6c` | AES T-tables |
 | `0x1203026c` | AES inverse S-box |
 
-Verified:
+Verified by running the bootloader's own code under emulation and
+reproducing its arithmetic in Python (the key values themselves are not
+listed here; the procedure yields them):
 
-- firmware key = `e02fadf0f3585dcc48dc794861c78d05` (Python reproduces it
-  byte-for-byte from `SHA256(seed-with-xs7320)` folded as above)
-- slot 0 = 32-byte key `e02fadf0...c78d05 | e676ecf9...9da0eeb` (r1=0x100
-  at the expansion call → AES-256)
+- firmware key = fold16(SHA-256(seed[0x100] with bytes 0..5 replaced by
+  `xs7320`)) — 16 bytes
+- slot 0 = firmware key ‖ key_factor(0), 32 bytes (r1=0x100 at the
+  expansion call → AES-256)
 - flags byte: low nibble = key slot index (0/1/2), high nibble = direction
 
 Not yet solved: the image is not a flat encrypted blob. The top-level
